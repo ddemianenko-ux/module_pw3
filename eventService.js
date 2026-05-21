@@ -1,10 +1,10 @@
 class NotificationService {
 
-    sendEmail(email) {
+    async sendEmail(email) {
         console.log(email);
     }
 
-    sendSMS(phone) {
+    async sendSMS(phone) {
         console.log(phone);
     }
 
@@ -12,7 +12,7 @@ class NotificationService {
 
 class EventService {
 
-    register(user, event, callback) {
+    async register(user, event) {
 
         const notificationService = new NotificationService();
 
@@ -20,19 +20,19 @@ class EventService {
 
             event.seats--;
 
-            notificationService.sendEmail(user.email);
+            await notificationService.sendEmail(user.email);
 
-            notificationService.sendSMS(user.phone);
+            await notificationService.sendSMS(user.phone);
 
             event.users.push(user);
 
-            callback(null, 'registered');
+            return 'registered';
 
         } else {
 
             event.waitlist.push(user);
 
-            callback(null, 'waitlist');
+            return 'waitlist';
 
         }
 
