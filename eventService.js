@@ -13,7 +13,10 @@ class NotificationService {
 class EventService {
 
     async register(user, event) {
-
+                if (!user || !event) {
+            throw new Error('Invalid input');
+        }
+        
         const notificationService = new NotificationService();
 
         if (event.seats > 0) {
