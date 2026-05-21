@@ -1,11 +1,11 @@
 class NotificationService {
 
-    async sendEmail(email) {
-        console.log(email);
+    async sendEmail(email, message) {
+        console.log(email, message);
     }
 
-    async sendSMS(phone) {
-        console.log(phone);
+    async sendSMS(phone, message) {
+        console.log(phone, message);
     }
 
 }
@@ -26,9 +26,15 @@ class EventService {
 
             event.seats--;
 
-            await this.notificationService.sendEmail(user.email);
+            await this.notificationService.sendEmail(
+                user.email,
+                'Registered'
+            );
 
-            await this.notificationService.sendSMS(user.phone);
+            await this.notificationService.sendSMS(
+                user.phone,
+                'Registered'
+            );
 
             event.users.push(user);
 
@@ -45,6 +51,14 @@ class EventService {
             };
 
         }
+
+    }
+
+    async cancel() {
+
+        return {
+            status: 'cancelled'
+        };
 
     }
 
