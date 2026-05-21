@@ -1,3 +1,15 @@
+class NotificationService {
+
+    async sendEmail(email) {
+        console.log(email);
+    }
+
+    async sendSMS(phone) {
+        console.log(phone);
+    }
+
+}
+
 class EventService {
 
     constructor(notificationService) {
@@ -20,13 +32,17 @@ class EventService {
 
             event.users.push(user);
 
-            return 'registered';
+            return {
+                status: 'registered'
+            };
 
         } else {
 
             event.waitlist.push(user);
 
-            return 'waitlist';
+            return {
+                status: 'waitlist'
+            };
 
         }
 
